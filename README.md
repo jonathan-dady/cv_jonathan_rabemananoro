@@ -1,50 +1,65 @@
-# CV Professionnel - Jonathan RABEMANANORO
+# Jonathan Rabemananoro — Portfolio & CV
 
-## Description
-CV web responsive présentant mon parcours professionnel en tant que Head of AI Solutions and Customer Engagement. Développé en HTML/CSS pur avec une approche minimaliste et moderne.
+Site personnel : **Directeur de projet · Architecte IA · Formateur · Expert certifié**.
 
-## 🚀 Live Demo
-Voir le CV en ligne : [lien-vers-ma-github-page](https://jonathan-dady.github.io/cv_jonathan_rabemananoro/)
+🔗 En ligne : <https://jonathan-dady.github.io/cv_jonathan_rabemananoro/>
 
-## 🛠️ Technologies
-- HTML5 sémantique
-- CSS3 (Grid, Flexbox, Custom Properties)
-- Design responsive
-- Mode impression optimisé
+## Structure
 
-## ✨ Fonctionnalités
-- Design épuré et professionnel
-- Mise en page responsive
-- Mode impression optimisé pour format A4
-- Code source commenté et maintenable
-- Thème personnalisable via variables CSS
-- Compatible tous navigateurs modernes
-
-## 📋 Sections
-- Profil exécutif
-- Expérience professionnelle
-- Compétences techniques
-- Formations et certifications
-- Réalisations clés
-- Langues et centres d'intérêt
-
-## 🖨️ Impression
-Le CV est optimisé pour l'impression :
-- Format A4
-- Marges adaptées
-- Styles spécifiques print
-- Export PDF via navigateur
-
-## 🔧 Installation locale
-1. Cloner le repository
-```bash
-git clone https://github.com/jonathan-dady/cv_jonathan_rabemananoro.git
+```text
+index.html              Page unique : rôles, méthode, réalisations, formations,
+                        certifications, parcours, formation, compétences, contact
+data/projects.json      Cas d'usage affichés dans « Réalisations »
+assets/css/main.css     Styles (thème, responsive, impression A4)
+assets/js/main.js       Navigation, filtres et recherche des projets
+assets/img/favicon.svg  Favicon
+profile_jonathan.jpg    Portrait du hero (et image de partage)
+profile_jonathan.jpeg   Portrait de la section contact
+portfolio/index.html    Redirige l'ancienne URL /portfolio/ vers #realisations
+.nojekyll               Sert le site tel quel sur GitHub Pages
 ```
-2. Ouvrir `index.html` dans un navigateur
 
-## 📄 License
-Ce projet est sous licence MIT
+Site 100 % statique : HTML, CSS et JavaScript, sans build ni dépendance.
 
-## 📬 Contact
+## Ajouter ou modifier un projet
+
+Éditez `data/projects.json`. Chaque entrée :
+
+| Champ         | Description |
+|---------------|-------------|
+| `id`          | Identifiant unique (kebab-case) |
+| `titre`       | Nom du cas d'usage |
+| `domaine`     | Petit libellé au-dessus du titre |
+| `famille`     | Filtre de domaine : `relation-client`, `documents`, `rh`, `ecommerce`, `vision`, `plateformes` |
+| `contexte`    | `Mission client`, `Projet pilote`, `R&D interne` ou `Transverse` |
+| `roles`       | Liste parmi `direction`, `architecte`, `formateur` |
+| `description` | Une ou deux phrases |
+| `impact`      | Résultat ou KPI |
+| `benchmark`   | `true` si l'impact est un chiffre de marché et non un résultat mesuré (affiche un badge) |
+| `tags`        | Mots-clés (pris en compte par la recherche) |
+| `featured`    | `true` pour afficher le projet dans les études de cas en tête de section |
+
+Le nombre de cas d'usage affiché dans le hero se met à jour automatiquement.
+
+## Prévisualiser en local
+
+Les projets sont chargés via `fetch`, il faut donc un petit serveur web (ouvrir le fichier directement ne charge pas les projets) :
+
+```bash
+python -m http.server 8000
+# puis ouvrir localhost:8000 dans le navigateur
+```
+
+## Publication (GitHub Pages)
+
+Settings → Pages → *Deploy from a branch* → branche `main`, dossier `/ (root)`.
+Chaque push sur `main` met le site à jour.
+
+## PDF
+
+Le bouton « Imprimer / enregistrer en PDF » du pied de page utilise une feuille de style d'impression A4.
+
+## Contact
+
 - Email : jonathanrabemananoro@gmail.com
-- LinkedIn : [Jonathan RABEMANANORO](https://www.linkedin.com/in/jonathan-rabemananoro/)
+- LinkedIn : [jonathan-rabemananoro](https://www.linkedin.com/in/jonathan-rabemananoro/)
