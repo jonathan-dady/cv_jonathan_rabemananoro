@@ -5,6 +5,65 @@
 (function () {
   'use strict';
 
+  /* ---------- Écran de chargement ---------- */
+  (function () {
+    var root = document.documentElement;
+    var loader = document.getElementById('loader');
+    var curtain = document.getElementById('loader-curtain');
+    if (!loader) { root.classList.remove('is-loading'); return; }
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var countEl = loader.querySelector('.loader-count');
+    var barEl = loader.querySelector('.loader-bar span');
+    // Les animations CSS démarrent au premier affichage : on cale le compteur
+    // sur leur heure de départ, et on laisse toujours le nom visible un instant.
+    var DURATION = reduce ? 300 : 2600;
+    var MIN_VISIBLE = reduce ? 0 : 900;
+    var MAX_WAIT = 5000;
+    var scriptStart = performance.now();
+    var t0 = scriptStart;
+    var anims = loader.getAnimations ? loader.getAnimations({ subtree: true }) : [];
+    anims.forEach(function (a) { if (a.startTime != null && a.startTime < t0) t0 = a.startTime; });
+    var pageLoaded = document.readyState === 'complete';
+    var finished = false;
+    window.addEventListener('load', function () { pageLoaded = true; });
+
+    function setProgress(p) {
+      countEl.textContent = ('00' + Math.round(p * 100)).slice(-3);
+      barEl.style.transform = 'scaleX(' + p + ')';
+    }
+
+    function tick() {
+      if (finished) return;
+      var now = performance.now();
+      var t = Math.min((now - t0) / DURATION, 1);
+      var eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      setProgress(Math.min(eased, pageLoaded ? 1 : 0.94));
+      var minShown = now - scriptStart >= MIN_VISIBLE;
+      if ((t >= 1 && pageLoaded && minShown) || now - scriptStart > MAX_WAIT) { finish(); return; }
+      requestAnimationFrame(tick);
+    }
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      setProgress(1);
+      setTimeout(function () {
+        loader.classList.add('is-done');
+        if (curtain) curtain.classList.add('is-done');
+        root.classList.remove('is-loading');
+        setTimeout(function () {
+          if (loader.parentNode) loader.parentNode.removeChild(loader);
+          if (curtain && curtain.parentNode) curtain.parentNode.removeChild(curtain);
+        }, reduce ? 50 : 1700);
+      }, reduce ? 0 : 420);
+    }
+
+    loader.addEventListener('click', finish);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') finish(); });
+    requestAnimationFrame(tick);
+  })();
+
   var FAMILIES = {
     'relation-client': 'Relation client augmentée',
     'documents': 'Documents, finance & juridique',
@@ -65,8 +124,25 @@
     });
   }
 
+  var toTop = document.getElementById('to-top');
+  var toTopRing = toTop && toTop.querySelector('.to-top-ring circle');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      var skip = document.querySelector('.skip-link');
+      if (skip) skip.focus({ preventScroll: true });
+    });
+  }
+
   function onScroll() {
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    var y = window.scrollY;
+    if (header) header.classList.toggle('is-scrolled', y > 8);
+    if (toTop) {
+      toTop.classList.toggle('is-visible', y > 320);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (toTopRing) toTopRing.style.strokeDashoffset = String(100 - (max > 0 ? Math.min(y / max, 1) * 100 : 0));
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -221,8 +297,6 @@
     .then(function (data) {
       // Le catalogue liste les projets qui ne sont pas déjà en étude de cas
       projects = data.filter(function (p) { return !p.featured; });
-      var countStat = document.querySelector('[data-count-projects]');
-      if (countStat) countStat.textContent = data.length;
       renderFeatured(data.filter(function (p) { return p.featured; }));
       renderFilters();
       renderGrid();

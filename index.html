@@ -19,10 +19,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/main.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    document.documentElement.classList.add('js', 'is-loading');
+    setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 7000);
+  </script>
 </head>
 
 <body>
+  <!-- ============ ÉCRAN DE CHARGEMENT ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="loader-mark" viewBox="0 0 64 64"><rect x="2" y="2" width="60" height="60" rx="16" pathLength="100"/><text x="32" y="41" text-anchor="middle">JR</text></svg>
+      <div class="loader-name"><span class="loader-line"><span class="ch" style="--i:0">J</span><span class="ch" style="--i:1">o</span><span class="ch" style="--i:2">n</span><span class="ch" style="--i:3">a</span><span class="ch" style="--i:4">t</span><span class="ch" style="--i:5">h</span><span class="ch" style="--i:6">a</span><span class="ch" style="--i:7">n</span></span><span class="loader-line"><span class="ch" style="--i:8">R</span><span class="ch" style="--i:9">a</span><span class="ch" style="--i:10">b</span><span class="ch" style="--i:11">e</span><span class="ch" style="--i:12">m</span><span class="ch" style="--i:13">a</span><span class="ch" style="--i:14">n</span><span class="ch" style="--i:15">a</span><span class="ch" style="--i:16">n</span><span class="ch" style="--i:17">o</span><span class="ch" style="--i:18">r</span><span class="ch" style="--i:19">o</span></span></div>
+      <div class="loader-meta">
+        <ul class="loader-roles">
+          <li style="--i:0"><span class="dot dot--dir"></span>Directeur de projet</li>
+          <li style="--i:1"><span class="dot dot--arch"></span>Architecte IA</li>
+          <li style="--i:2"><span class="dot dot--form"></span>Formateur</li>
+          <li style="--i:3"><span class="dot dot--cert"></span>Expert certifié</li>
+        </ul>
+        <span class="loader-count">000</span>
+      </div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+  <div class="loader-curtain" id="loader-curtain" aria-hidden="true"></div>
+
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <!-- ============ NAVIGATION ============ -->
@@ -63,7 +85,7 @@
             <li><a href="#role-certifie"><span class="dot dot--cert" aria-hidden="true"></span>Expert certifié</a></li>
           </ul>
 
-          <p class="hero-lead">J'accompagne les entreprises de la stratégie IA jusqu'à son adoption réelle par les équipes. Je n'orchestre pas seulement, <strong>je code</strong> : sur un périmètre restreint, je lève moi-même les verrous techniques pour prouver la faisabilité et le ROI, avant d'engager le projet avec les équipes.</p>
+          <p class="hero-lead"><strong>Expert en analyse des besoins</strong>, je pars des enjeux métier pour les traduire en cas d'usage IA et en objectifs mesurables. <strong>En direction de projet</strong>, je porte la stratégie IA jusqu'à son adoption réelle par les équipes. Et je n'orchestre pas seulement, <strong>je code</strong> : sur un périmètre restreint, je lève moi-même les verrous techniques pour prouver la faisabilité et le ROI, avant d'engager le projet.</p>
 
           <div class="hero-actions">
             <a class="btn btn--primary" href="#realisations">Voir les réalisations</a>
@@ -92,8 +114,8 @@
         <dl class="stats">
           <div class="stat"><dt>ans dans l'IT</dt><dd>10+</dd></div>
           <div class="stat"><dt>ans en innovation &amp; transformation digitale</dt><dd>8</dd></div>
-          <div class="stat"><dt>cas d'usage IA au portfolio</dt><dd data-count-projects>39</dd></div>
-          <div class="stat"><dt>programmes de formation actifs</dt><dd>6</dd></div>
+          <div class="stat"><dt>projets IA menés</dt><dd>40+</dd></div>
+          <div class="stat"><dt>formations professionnelles réalisées</dt><dd>8+</dd></div>
           <div class="stat"><dt>certifications IA &amp; pédagogie</dt><dd>8</dd></div>
         </dl>
       </div>
@@ -133,10 +155,11 @@
             <h3 class="role-title">Architecte IA</h3>
             <p class="role-lead">Concevoir et coder des solutions IA qui tiennent en production, pas seulement en démo.</p>
             <ul class="role-proofs">
-              <li>Je code : POC et prototypes réalisés moi-même (Python, JavaScript)</li>
+              <li>Je code : POC et prototypes réalisés moi-même (Python, JavaScript, Claude Code)</li>
+              <li>Maîtrise des architectures d'agents IA : agents outillés, multi-agents, RAG, orchestration</li>
               <li>Chatbots, agents augmentés et supervision IA des échanges</li>
               <li>Solutions à forte valeur ajoutée : BI, opérations, GRC</li>
-              <li>Data et ML : lakehouse, LLM, OCR, vision, données satellitaires</li>
+              <li>Cloud, data et ML : Google Cloud Platform, lakehouse, LLM, OCR, vision</li>
             </ul>
             <a class="role-link" href="#realisations">Voir les réalisations <span aria-hidden="true">→</span></a>
           </article>
@@ -150,7 +173,7 @@
             <p class="role-lead">L'IA ne produit sa valeur que lorsqu'elle est comprise par ceux qui l'utilisent.</p>
             <ul class="role-proofs">
               <li>Formateur certifié chez eTech depuis 2023</li>
-              <li>6 programmes actifs : des comités de direction aux étudiants</li>
+              <li>8+ formations professionnelles réalisées, 6 programmes actifs</li>
               <li>Ateliers dirigeants, formations métiers et équipes techniques</li>
               <li>Conférences et interventions institutionnelles</li>
             </ul>
@@ -225,9 +248,9 @@
             <p>Des produits déployés en production pour des clients internationaux.</p>
             <ul>
               <li>POC codés pour prouver faisabilité et ROI</li>
-              <li>Chatbots d'assistance et agents augmentés</li>
+              <li>Agents IA : architectures multi-agents, RAG, chatbots</li>
               <li>IA à forte valeur ajoutée : BI, opérations, GRC</li>
-              <li>Socles data, machine learning, LLM</li>
+              <li>Socles cloud et data sur Google Cloud Platform</li>
             </ul>
           </article>
           <article class="offer reveal">
@@ -250,7 +273,7 @@
         <header class="section-head reveal">
           <p class="eyebrow">Réalisations</p>
           <h2 id="realisations-title" class="section-title">Des cas d'usage IA conçus, pilotés et déployés.</h2>
-          <p class="section-intro">Relation client, documents, RH, e-commerce, voix, vision, plateformes data, ainsi que des solutions à forte valeur ajoutée en BI, en opérations et en GRC (gouvernance, risques et conformité) : une sélection de projets menés comme directeur de projet et comme architecte IA, en mission client, en projet pilote ou en R&amp;D interne.</p>
+          <p class="section-intro">Plus de 40 projets IA menés comme directeur de projet et comme architecte IA, en mission client, en projet pilote ou en R&amp;D interne. En voici une sélection : relation client, documents, RH, e-commerce, voix, vision, plateformes data, ainsi que des solutions à forte valeur ajoutée en BI, en opérations et en GRC (gouvernance, risques et conformité).</p>
         </header>
 
         <div class="featured" id="featured-projects" aria-live="polite">
@@ -422,6 +445,7 @@
               <p>Coordination de projets d'intelligence artificielle pour des clients internationaux de premier plan.</p>
               <ul>
                 <li>Développement de solutions IA sur mesure : efficacité opérationnelle, automatisation de processus complexes</li>
+                <li>Conception d'architectures d'agents IA, du POC à la mise en production</li>
                 <li>Gestion des équipes techniques, suivi des livrables, respect des délais et du budget</li>
               </ul>
             </div>
@@ -498,19 +522,31 @@
           <div class="skill-group skill-group--dir reveal">
             <h3>Stratégie &amp; pilotage</h3>
             <ul class="chips">
-              <li>Stratégie IA</li><li>Pilotage de centre de profit</li><li>Gestion de projet &amp; agilité</li><li>Gestion du changement</li><li>Avant-vente &amp; relation client</li><li>Feuille de route &amp; build / buy</li><li>Partenariats stratégiques</li>
+              <li>Analyse des besoins métier</li><li>Stratégie IA</li><li>Direction de projet</li><li>Pilotage de centre de profit</li><li>Gestion de projet &amp; agilité</li><li>Gestion du changement</li><li>Avant-vente &amp; relation client</li><li>Feuille de route &amp; build / buy</li><li>Partenariats stratégiques</li>
             </ul>
           </div>
           <div class="skill-group skill-group--arch reveal">
-            <h3>IA &amp; data</h3>
+            <h3>IA générative &amp; agents</h3>
             <ul class="chips">
-              <li>IA générative &amp; LLM</li><li>Agents IA &amp; chatbots</li><li>Machine learning</li><li>Data : datalake, lakehouse</li><li>NLP &amp; speech-to-text</li><li>Vision par ordinateur</li><li>OCR &amp; IA documentaire</li><li>BI augmentée par l'IA</li><li>IA pour les opérations</li><li>IA pour la GRC</li><li>Gouvernance des données</li><li>Données satellitaires</li>
+              <li>IA générative &amp; LLM</li><li>Architectures d'agents IA</li><li>Multi-agents &amp; orchestration</li><li>RAG</li><li>Chatbots &amp; agents augmentés</li><li>NLP &amp; speech-to-text</li><li>Vision par ordinateur</li><li>OCR &amp; IA documentaire</li>
+            </ul>
+          </div>
+          <div class="skill-group skill-group--data reveal">
+            <h3>Data &amp; valeur métier</h3>
+            <ul class="chips">
+              <li>Machine learning</li><li>Datalake, datawarehouse, lakehouse</li><li>BI augmentée par l'IA</li><li>Dashboards Looker Studio</li><li>IA pour les opérations</li><li>IA pour la GRC</li><li>Gouvernance des données</li><li>Données satellitaires</li>
+            </ul>
+          </div>
+          <div class="skill-group skill-group--cloud reveal">
+            <h3>Cloud &amp; plateformes</h3>
+            <ul class="chips">
+              <li>Google Cloud Platform (GCP)</li><li>BigQuery</li><li>Google Looker Studio</li><li>Architectures cloud</li><li>Docker · CI/CD</li><li>APIs REST &amp; microservices</li><li>Systèmes &amp; réseaux</li>
             </ul>
           </div>
           <div class="skill-group skill-group--tech reveal">
-            <h3>Code, tech &amp; cloud</h3>
+            <h3>Code &amp; outils IA</h3>
             <ul class="chips">
-              <li>Cloud computing · GCP</li><li>Python</li><li>JavaScript · Node.js</li><li>SQL · PostgreSQL · BigQuery</li><li>APIs REST &amp; microservices</li><li>Docker · CI/CD</li><li>n8n · Selenium · Cypress</li><li>Développement logiciel</li><li>Prototypage &amp; POC</li><li>Systèmes &amp; réseaux</li>
+              <li>Python</li><li>JavaScript · Node.js</li><li>SQL · PostgreSQL</li><li>Claude Code</li><li>Développement assisté par l'IA</li><li>Prompt &amp; context engineering</li><li>n8n · Selenium · Cypress</li><li>Prototypage &amp; POC</li>
             </ul>
           </div>
           <div class="skill-group skill-group--form reveal">
@@ -568,10 +604,14 @@
       <p>© <span id="year">2026</span> Jonathan Rabemananoro · Directeur de projet · Architecte IA · Formateur · Expert certifié</p>
       <div class="footer-actions">
         <button class="link-btn" type="button" id="print-btn">Imprimer / enregistrer en PDF</button>
-        <a href="#top">Haut de page ↑</a>
       </div>
     </div>
   </footer>
+
+  <button class="to-top" type="button" id="to-top" aria-label="Revenir en haut de la page" title="Haut de page">
+    <svg class="to-top-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="100"/></svg>
+    <svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
   <script src="assets/js/main.js" defer></script>
 </body>
